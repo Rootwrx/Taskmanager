@@ -7,6 +7,7 @@ import shlex
 import shutil
 import signal
 import sys
+import textwrap
 import time
 from collections import deque
 from datetime import datetime
@@ -94,9 +95,15 @@ class ProcessModel(QAbstractTableModel):
                      "mem": row.mem / self.total_mem * 8,
                      "disk": row.disk / 20e6}.get(key)
             if share and share > 0.02:
-                return QColor(255, 150, 50, int(min(share, 1) * 140))
+                # solid mix with the theme background: translucent fills can
+                # pile up on repaint with some styles
+                base = QApplication.palette().color(QPalette.ColorRole.Base)
+                heat, mix = QColor(255, 150, 50), min(share, 1) * 0.55
+                return QColor(*(round(b + (h - b) * mix) for b, h in
+                                zip(base.getRgb()[:3], heat.getRgb()[:3])))
         if role == Qt.ItemDataRole.ToolTipRole and key in ("name", "command"):
-            return row.command or row.name
+            return textwrap.fill(row.command or row.name, width=70, max_lines=4,
+                                 placeholder=" …")
         return None
 
     def sort(self, column, order=Qt.SortOrder.AscendingOrder):
