@@ -14,19 +14,22 @@ A Qt task manager for Linux that combines htop's process data with the feel of t
 ## Install on Arch Linux
 
 ```bash
+sudo pacman -S --needed base-devel git
+git clone https://github.com/Rootwrx/Taskmanager.git
+cd Taskmanager
+makepkg -si
+```
+
+Start it from the app launcher or run `taskmanager`. Remove it with `sudo pacman -R taskmanager-qt`.
+
+## Run without installing
+
+```bash
 sudo pacman -S --needed pyside6 python-psutil polkit
 python taskman.py
 ```
 
-On other distributions, install PySide6 and psutil.
-
-To add it to your app launcher:
-
-```bash
-sh install.sh
-```
-
-Run it again if you move the folder.
+On other distributions, install PySide6 and psutil. `sh install.sh` adds a launcher entry for the current user (don't combine it with the package).
 
 ## Shortcuts
 
@@ -49,3 +52,4 @@ Run it again if you move the folder.
 | `services.py` | systemd and autostart logic |
 | `taskman.svg` | App icon |
 | `install.sh` | Adds the app to the launcher |
+| `PKGBUILD` | Arch Linux package |
