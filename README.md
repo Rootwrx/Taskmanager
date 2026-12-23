@@ -20,6 +20,14 @@ python taskman.py
 
 On other distributions, install PySide6 and psutil.
 
+To add it to your app launcher:
+
+```bash
+sh install.sh
+```
+
+Run it again if you move the folder.
+
 ## Shortcuts
 
 | Key | Action |
@@ -39,3 +47,5 @@ On other distributions, install PySide6 and psutil.
 | `pages.py` | Services and Startup apps tabs |
 | `sysmon.py` | Process data and actions |
 | `services.py` | systemd and autostart logic |
+| `taskman.svg` | App icon |
+| `install.sh` | Adds the app to the launcher |

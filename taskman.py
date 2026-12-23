@@ -656,7 +656,8 @@ class TaskManager(QMainWindow):
 def main():
     app = QApplication(sys.argv)
     app.setDesktopFileName("taskman")
-    app.setWindowIcon(icon("utilities-system-monitor"))
+    app.setWindowIcon(QIcon(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        "taskman.svg")))
     window = TaskManager()
     window.show()
     sys.exit(app.exec())
