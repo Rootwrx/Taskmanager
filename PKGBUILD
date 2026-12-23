@@ -1,6 +1,6 @@
 pkgname=taskmanager-qt
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Qt task manager for Linux with processes, services and startup apps"
 arch=('any')
 url="https://github.com/Rootwrx/Taskmanager"
@@ -25,7 +25,7 @@ Type=Application
 Name=Task Manager
 Comment=View and manage processes, services and startup apps
 Exec=taskmanager
-Icon=taskman
+Icon=/usr/share/$pkgname/taskman.svg
 Categories=System;Monitor;
 Keywords=htop;process;kill;cpu;memory;
 StartupWMClass=taskman
